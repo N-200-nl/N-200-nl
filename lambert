@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportLive</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+header{
+background:#16a34a;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:bold;
+}
+
+.hero{
+text-align:center;
+padding:50px;
+background:#111827;
+}
+
+.hero h1{
+font-size:45px;
+margin-bottom:15px;
+}
+
+.hero p{
+color:#cbd5e1;
+}
+
+.search{
+margin-top:25px;
+}
+
+.search input{
+width:320px;
+padding:12px;
+border:none;
+border-radius:6px;
+font-size:16px;
+}
+
+.container{
+width:95%;
+margin:auto;
+padding:30px;
+}
+
+.section-title{
+margin-bottom:20px;
+font-size:30px;
+color:#22c55e;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.team{
+font-size:22px;
+margin-bottom:10px;
+font-weight:bold;
+}
+
+.time{
+color:#22c55e;
+}
+
+button{
+margin-top:15px;
+width:100%;
+padding:12px;
+background:#16a34a;
+border:none;
+color:white;
+font-size:16px;
+border-radius:5px;
+cursor:pointer;
+}
+footer{
+background:#020617;
+text-align:center;
+padding:20px;
+margin-top:40px;
+color:#cbd5e1;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">SportLive</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Matches</a>
+<a href="#">Results</a>
+<a href="#">Standings</a>
+<a href="#">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Football Live Scores</h1>
+<p>Search today's matches and results</p>
+
+<div class="search">
+<input
+id="search"
+type="text"
+placeholder="Search team...">
+</div>
+</section>
+
+<div class="container">
+
+<h2 class="section-title">Today's Matches</h2>
+
+<div class="cards" id="cards">
+
+<div class="card">
+<div class="team">Arsenal vs Chelsea</div>
+<div class="time">18:00</div>
+<button>View Match</button>
+</div>
+
+<div class="card">
+<div class="team">Real Madrid vs Barcelona</div>
+<div class="time">21:00</div>
+<button>View Match</button>
+</div>
+
+<div class="card">
+<div class="team">PSG vs Marseille</div>
+<div class="time">19:45</div>
+<button>View Match</button>
+</div>
+
+<div class="card">
+<div class="team">Bayern Munich vs Dortmund</div>
+<div class="time">20:30</div>
+<button>View Match</button>
+</div>
+
+<div class="card">
+<div class="team">Liverpool vs Manchester City</div>
+<div class="time">17:30</div>
+<button>View Match</button>
+</div>
+
+<div class="card">
+<div class="team">Juventus vs AC Milan</div>
+<div class="time">20:45</div>
+<button>View Match</button>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 SportLive
+</footer>
+
+<script>
+
+const search = document.getElementById("search");
+
+const cards = document.querySelectorAll(".card");
+
+search.addEventListener("keyup", function(){
+
+const value = this.value.toLowerCase();
+
+cards.forEach(function(card){
+
+const text = card.innerText.toLowerCase();
+
+if(text.includes(value)){
+card.style.display="block";
+}else{
+card.style.display="none";
+}
+
+});
+
+});
+
+document.querySelectorAll("button").forEach(function(btn){
+
+btn.addEventListener("click",function(){
+
+const team =
+this.parentElement.querySelector(".team").innerText;
+
+alert(
+"Match Selected\n\n"+
+team+
+"\n\nDemo page"
+);
+
+});
+
+});
+
+setInterval(function(){
+
+document.querySelectorAll(".time").forEach(function(time){
+
+time.style.color =
+time.style.color==="yellow"
+? "#22c55e"
+: "yellow";
+
+});
+
+},1000);
+
+</script>
+ 
+<!-- Latest Results -->
+<div class="container">
+
+<h2 class="section-title">Latest Results</h2>
+
+<div class="cards">
+
+<div class="card">
+<div class="team">Arsenal 2 - 1 Chelsea</div>
+<div class="time">Premier League</div>
+<button>Details</button>
+</div>
+
+<div class="card">
+<div class="team">Barcelona 3 - 2 Real Madrid</div>
+<div class="time">La Liga</div>
+<button>Details</button>
+</div>
+
+<div class="card">
+<div class="team">PSG 1 - 1 Marseille</div>
+<div class="time">Ligue 1</div>
+<button>Details</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- League Standings -->
+<div class="container">
+
+<h2 class="section-title">League Standings</h2>
+
+<table style="width:100%;border-collapse:collapse;background:#1e293b;border-radius:10px;overflow:hidden;">
+<thead style="background:#16a34a;">
+<tr>
+<th style="padding:12px;">#</th>
+<th>Team</th>
+<th>Pts</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td style="padding:12px;">1</td>
+<td>Arsenal</td>
+<td>78</td>
+</tr>
+
+<tr>
+<td style="padding:12px;">2</td>
+<td>Manchester City</td>
+<td>75</td>
+</tr>
+
+<tr>
+<td style="padding:12px;">3</td>
+<td>Liverpool</td>
+<td>72</td>
+</tr>
+
+<tr>
+<td style="padding:12px;">4</td>
+<td>Chelsea</td>
+<td>69</td>
+</tr>
+
+<tr>
+<td style="padding:12px;">5</td>
+<td>Newcastle United</td>
+<td>64</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</body>
+</html>
